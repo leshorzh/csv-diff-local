@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Diff Local</title>
+<meta name="description" content="Compare CSV exports by key on your own computer, no uploads.">
+<link rel="stylesheet" href="style.css">
+<script src="core.js" defer></script><script src="ui.js" defer></script>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">LOCAL DATA TOOL · v0.1.0</span><h1>CSV Diff Local</h1><p>Compare two CSV exports without losing leading zeroes, mixing duplicates, or uploading data.</p></header>
+<section class="panel" aria-labelledby="input-title">
+<h2 id="input-title">1. Choose two exports</h2>
+<div class="files"><label>Before <input id="before" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"></label><label>After <input id="after" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"></label></div>
+<div class="settings"><label>Delimiter <select id="delimiter"><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="tab">Tab</option></select></label><label>Encoding <select id="encoding"><option>utf-8</option><option>windows-1251</option></select></label></div>
+<div class="actions"><button id="read">Read headers</button><button id="example" class="secondary">Try sample data</button></div>
+<p class="hint">CSV exported from Excel is supported. Native XLSX is not supported. Up to 10 MiB per file.</p>
+</section>
+<section class="panel" id="key-panel" hidden aria-labelledby="key-title"><h2 id="key-title">2. Select key columns</h2><p class="hint">Choose a field or combination of fields that uniquely identifies a row.</p><fieldset id="keys"><legend>Shared columns</legend></fieldset><button id="compare">Compare</button></section>
+<p id="error" role="alert" hidden></p>
+<section class="panel" id="results" hidden aria-labelledby="result-title"><div class="result-head"><h2 id="result-title">3. Results</h2><button id="download" class="secondary">Save JSON report</button></div><div id="metrics" class="metrics" aria-live="polite"></div><p id="schema" class="hint"></p><div id="detail"></div></section>
+<footer>Files stay in this browser. Values are matched exactly, as text. No external dependencies or analytics.</footer>
+</main>
+</body></html>
