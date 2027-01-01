@@ -39,6 +39,6 @@ All comparison happens in the user's browser or local Node.js process. No networ
 
 ## Maintenance
 
-File a reproducible issue with synthetic inputs, expected result and actual result. Never include customer or personal data. Tests should accompany changes to CSV parsing and reconciliation. The proposed MIT license is included in this publication candidate; it takes effect when the owner approves distribution.
+File a reproducible issue with synthetic inputs, expected result and actual result. Never include customer or personal data. Tests should accompany changes to CSV parsing and reconciliation. This project is distributed under the MIT license (see LICENSE).
 
 Optional browser smoke checks: `python3 tests/browser_test.py` with Python Playwright and its Chromium installed (or set `CHROMIUM_PATH` to an installed Chromium executable). They exercise the browser UI with synthetic CSV files; the core unit tests require only Node.
